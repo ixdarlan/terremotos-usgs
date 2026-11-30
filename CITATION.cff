@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Se usar este trabalho, cite-o como abaixo."
+type: software
+title: "O que 173 mil terremotos revelam sobre a Terra"
+abstract: >-
+  Análise dos terremotos de magnitude 4,5 ou mais registrados pelo USGS entre
+  2000 e 2024 (catálogo ANSS ComCat): distribuição geográfica e em
+  profundidade, lei de Gutenberg-Richter, partição da energia liberada, lei de
+  Omori para as réplicas do terremoto de Tōhoku (2011) e a geometria da
+  subducção da placa de Nazca sob os Andes.
+authors:
+  - family-names: Alencar
+    given-names: Darlan
+repository-code: "https://github.com/ixdarlan/terremotos-usgs"
+license:
+  - MIT
+  - CC-BY-4.0
+version: 0.3.0
+keywords:
+  - sismologia
+  - terremotos
+  - Gutenberg-Richter
+  - lei de Omori
+  - subducção
+  - USGS
+  - ciência de dados
+references:
+  - type: database
+    title: "Advanced National Seismic System (ANSS) Comprehensive Catalog"
+    authors:
+      - name: "U.S. Geological Survey, Earthquake Hazards Program"
+    doi: 10.5066/F7MS3QZH
+    url: "https://earthquake.usgs.gov/earthquakes/search/"

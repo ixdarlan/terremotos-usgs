@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Terremotos.Cli/Terremotos.Cli.csproj" />
+    <Project Path="src/Terremotos/Terremotos.csproj" />
+  </Folder>
+  <Folder Name="/testes/">
+    <Project Path="testes/Terremotos.Testes/Terremotos.Testes.csproj" />
+  </Folder>
+</Solution>

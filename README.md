@@ -1,5 +1,10 @@
 # O que 173 mil terremotos revelam sobre a Terra
 
+[![CI](https://github.com/ixdarlan/terremotos-usgs/actions/workflows/ci.yml/badge.svg)](https://github.com/ixdarlan/terremotos-usgs/actions/workflows/ci.yml)
+![.NET 10](https://img.shields.io/badge/.NET-10%20LTS-512bd4)
+[![Código: MIT](https://img.shields.io/badge/c%C3%B3digo-MIT-blue)](LICENSE)
+[![Texto e figuras: CC BY 4.0](https://img.shields.io/badge/texto%20e%20figuras-CC%20BY%204.0-lightgrey)](LICENSE-CONTEUDO.md)
+
 Todos os terremotos de magnitude 4,5 ou mais registrados pelo USGS entre 2000 e 2024, e cinco descobertas que saem direto dos números.
 
 <picture>
@@ -37,31 +42,71 @@ Todos os terremotos de magnitude 4,5 ou mais registrados pelo USGS entre 2000 e 
 
 ## Como foi feito
 
-1. **Dados:** API pública do [USGS](https://earthquake.usgs.gov/fdsnws/event/1/), baixados ano a ano porque cada consulta devolve no máximo 20 mil eventos.
-2. **Lei de Gutenberg-Richter:** expoente b estimado por máxima verossimilhança (método de Aki) com os terremotos de magnitude 5 ou mais, faixa em que o catálogo é completo.
-3. **Energia:** estimada pela magnitude, com a relação clássica log₁₀ E = 1,5 M + 4,8.
-4. **Lei de Omori:** ajuste de n(t) = K / (t + c)ᵖ às réplicas de Tōhoku num raio de 600 km.
+1. **Dados:** API pública do [USGS](https://earthquake.usgs.gov/fdsnws/event/1/), baixados ano a ano porque cada consulta devolve no máximo 20 mil eventos. A análise usa uma cópia congelada desses downloads (veja [Reprodutibilidade](#reprodutibilidade)).
+2. **Lei de Gutenberg-Richter:** expoente b estimado por máxima verossimilhança (Aki, 1965), com a correção de meio intervalo para magnitudes arredondadas (Utsu, 1965), usando os terremotos de magnitude 5 ou mais, faixa em que o catálogo é completo.
+3. **Energia:** estimada pela magnitude, com a relação de Gutenberg e Richter (1956), log₁₀ E = 1,5 M + 4,8.
+4. **Lei de Omori:** ajuste de n(t) = K / (t + c)ᵖ às réplicas de Tōhoku num raio de 600 km, por mínimos quadrados no logaritmo das taxas (Levenberg-Marquardt).
 5. **Andes:** profundidade × longitude dos terremotos entre 18° e 26° sul.
 
-O passo a passo, com as explicações, está em [`analise.ipynb`](analise.ipynb).
+O código está em C# (.NET 10). [`src/Terremotos/Analise.cs`](src/Terremotos/Analise.cs) segue a mesma ordem do texto acima.
 
 ## Rodar no seu computador
 
+É preciso o [SDK do .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0). Da raiz do repositório:
+
 ```bash
-pip install -r requirements.txt
-jupyter lab analise.ipynb
+dotnet run --project src/Terremotos.Cli -- tudo
 ```
 
-Na primeira execução o notebook baixa cerca de 30 MB do USGS para a pasta `dados/`, o que leva por volta de um minuto.
+| Comando | O que faz |
+| --- | --- |
+| `verificar` | confere os arquivos de `dados/` com o manifesto |
+| `analisar` | mostra todos os resultados: as tabelas e os números deste README |
+| `figuras` | desenha as cinco figuras em `figuras/`, nos temas claro e escuro |
+| `tudo` | `analisar` + `figuras` |
+| `atualizar` | baixa tudo de novo do USGS (cerca de 30 MB, meio minuto) e regrava a cópia congelada |
+
+Testes: `dotnet test`. Eles conferem os estimadores com dados sintéticos de resposta conhecida e recalculam os números deste README a partir da cópia congelada.
+
+A primeira versão da análise foi um notebook em Python. Ela está no histórico do Git, e a versão em C# chega aos mesmos números.
+
+## Reprodutibilidade
+
+- **Dados congelados.** O USGS revisa o catálogo de tempos em tempos. Por isso os dados usados estão em `dados/` (8 MB comprimidos), e [`dados/manifesto.json`](dados/manifesto.json) guarda a URL de cada consulta, a data do download e o hash SHA-256 de cada arquivo. Toda leitura confere o hash e avisa se algo mudou.
+- **Versões travadas.** O SDK está fixado em [`global.json`](global.json), e as versões dos pacotes em [`Directory.Packages.props`](Directory.Packages.props) e nos `packages.lock.json`.
+- **Mesma aparência em qualquer máquina.** As figuras usam a fonte Inter, que vem no repositório (`fontes/`, licença OFL) e é desenhada com SkiaSharp.
+- **Conferência automática.** A cada envio ao GitHub, o [CI](.github/workflows/ci.yml) confere os dados, roda os testes, refaz a análise e as figuras e verifica a formatação.
+
+## Estrutura
+
+```
+dados/                  cópia congelada do catálogo + manifesto com os hashes
+figuras/                as figuras do README (claro e escuro)
+fontes/                 Inter (OFL)
+src/Terremotos/         biblioteca: dados, sismologia, mapa, figuras, relatório
+src/Terremotos.Cli/     linha de comando (verificar, analisar, figuras, atualizar)
+testes/Terremotos.Testes/  testes xUnit
+```
 
 ## Limitações
 
-O catálogo mistura escalas de magnitude (a usada nos terremotos menores satura perto de 6,5), a magnitude a partir da qual ele é completo varia com a região, e a fórmula de energia é uma aproximação. Mais detalhes no fim do notebook.
+O catálogo mistura escalas de magnitude: os menores costumam vir em magnitude de ondas de corpo (mb), que satura perto de 6,5, e os maiores em magnitude de momento (Mw). A magnitude a partir da qual ele é completo varia com a região e a época, e a fórmula de energia é uma aproximação. Nas primeiras horas depois de um grande terremoto, muitas réplicas se perdem no meio das ondas do choque principal.
+
+## Como citar
+
+Use o botão **Cite this repository** do GitHub (gerado a partir de [`CITATION.cff`](CITATION.cff)). As referências estão em BibTeX em [`referencias.bib`](referencias.bib).
+
+## Licença
+
+Código sob [MIT](LICENSE); texto e figuras sob [CC BY 4.0](LICENSE-CONTEUDO.md). Os dados do USGS e do Natural Earth são de domínio público.
 
 ## Fontes
 
-- U.S. Geological Survey, Earthquake Hazards Program. *ANSS Comprehensive Earthquake Catalog (ComCat)*. Domínio público.
-- Natural Earth. *Coastline 1:110m*. Domínio público.
-- Gutenberg, B. & Richter, C. F. (1944). *Frequency of earthquakes in California*. Bull. Seismol. Soc. Am. 34, 185–188.
+- U.S. Geological Survey, Earthquake Hazards Program (2017). *Advanced National Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products*. [doi:10.5066/F7MS3QZH](https://doi.org/10.5066/F7MS3QZH). Domínio público.
+- Natural Earth. *Coastline 1:110m*, versão 5.1.2. Domínio público.
 - Aki, K. (1965). *Maximum likelihood estimate of b in the formula log N = a − bM and its confidence limits*. Bull. Earthquake Res. Inst. 43, 237–239.
+- Gutenberg, B. & Richter, C. F. (1944). *Frequency of earthquakes in California*. Bull. Seismol. Soc. Am. 34(4), 185–188. [doi:10.1785/BSSA0340040185](https://doi.org/10.1785/BSSA0340040185)
+- Gutenberg, B. & Richter, C. F. (1956). *Magnitude and energy of earthquakes*. Annali di Geofisica 9, 1–15. [doi:10.4401/ag-5590](https://doi.org/10.4401/ag-5590)
+- Omori, F. (1894). *On the after-shocks of earthquakes*. Journal of the College of Science, Imperial University of Tokyo 7, 111–200.
 - Utsu, T. (1961). *A statistical study on the occurrence of aftershocks*. Geophys. Mag. 30, 521–605.
+- Utsu, T. (1965). *A method for determining the value of b in a formula log n = a − bM showing the magnitude-frequency relation for earthquakes*. Geophys. Bull. Hokkaido Univ. 13, 99–103.

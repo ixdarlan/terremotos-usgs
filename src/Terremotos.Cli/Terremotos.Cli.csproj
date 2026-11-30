@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- Não pode ser "terremotos": no Windows colidiria com Terremotos.dll, a biblioteca. -->
+    <AssemblyName>terremotos-cli</AssemblyName>
+    <RootNamespace>Terremotos.Cli</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Terremotos\Terremotos.csproj" />
+  </ItemGroup>
+
+</Project>

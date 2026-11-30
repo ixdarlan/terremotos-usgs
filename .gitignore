@@ -1,3 +1,9 @@
-dados/
-__pycache__/
-.ipynb_checkpoints/
+# dados brutos baixados do USGS (a cópia congelada em dados/*.gz vai para o Git)
+dados/bruto/
+
+# .NET
+bin/
+obj/
+TestResults/
+.vs/
+*.user

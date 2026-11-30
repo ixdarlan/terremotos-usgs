@@ -1,0 +1,157 @@
+{
+  "descricao": "Cópia congelada dos dados usados na análise. O SHA-256 dos .gz é o do conteúdo descomprimido.",
+  "arquivos": {
+    "catalogo_m45_2000-2024.csv.gz": {
+      "fonte": "U.S. Geological Survey, catálogo ANSS ComCat (doi:10.5066/F7MS3QZH), domínio público",
+      "baixado_em": "2026-11-29T20:12:51Z",
+      "linhas": 173122,
+      "sha256": "82f3e449a5b0b40c85b8bdd924f3db11a1a7a16ac9fd1bca4ac46195eeed615b",
+      "consultas": [
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2000-01-01&endtime=2001-01-01&minmagnitude=4.5",
+          "linhas": 5010,
+          "sha256": "2b42472a9929e87749234293f34884b378c2e5b9e92efe883c1e5e306ee45769"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2001-01-01&endtime=2002-01-01&minmagnitude=4.5",
+          "linhas": 4680,
+          "sha256": "c4e2878e94c128ddd1884ba17c2c3dba3fad8d22a2e1164086f4c3a82ac0af69"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2002-01-01&endtime=2003-01-01&minmagnitude=4.5",
+          "linhas": 4963,
+          "sha256": "d0844831263d8c6066b93b0bcdaf0704a0fdf4fb2531f403d8d8f292ffc30f38"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2003-01-01&endtime=2004-01-01&minmagnitude=4.5",
+          "linhas": 5136,
+          "sha256": "f8141c369f34a5349520770c7f8173b458fb0009eb8ae6391676141799362f0a"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2004-01-01&endtime=2005-01-01&minmagnitude=4.5",
+          "linhas": 6183,
+          "sha256": "d2530ec80bde5989fe3480101a66ed26d729e90877645bac2f1059d9f54eea78"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2005-01-01&endtime=2006-01-01&minmagnitude=4.5",
+          "linhas": 7878,
+          "sha256": "cc44a4d021302b4af0e3a039192d02fb30f3ac10af2922473d683712d33e563e"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2006-01-01&endtime=2007-01-01&minmagnitude=4.5",
+          "linhas": 7075,
+          "sha256": "1b0294ba772d3c5a29a7d931e3b296e245972e0faadf8835a5bd191be67c26fd"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2007-01-01&endtime=2008-01-01&minmagnitude=4.5",
+          "linhas": 7274,
+          "sha256": "3bd072eb25c222d4d2cfbfcbdac2aa0fa3cd428609084be11f72722623ec8f6e"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2008-01-01&endtime=2009-01-01&minmagnitude=4.5",
+          "linhas": 6307,
+          "sha256": "694e2d4937d395fba6ea27dc61d111aeb60e7f7cb9cd50740c94f67882ccdb2c"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2009-01-01&endtime=2010-01-01&minmagnitude=4.5",
+          "linhas": 6054,
+          "sha256": "16625c9b4c6a8112968a4888d6298221a3308fe822ca1c3f28188622d01f67df"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2010-01-01&endtime=2011-01-01&minmagnitude=4.5",
+          "linhas": 7214,
+          "sha256": "0ed02a130282aab6fbc60a38cc942be1eec4b00a46e95227a1230c952a66ab66"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2011-01-01&endtime=2012-01-01&minmagnitude=4.5",
+          "linhas": 9584,
+          "sha256": "5e95c91867fb345121752e0264caeeccba4d7430969e18cf5b7b7809c4d4517d"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2012-01-01&endtime=2013-01-01&minmagnitude=4.5",
+          "linhas": 7189,
+          "sha256": "eee161616cee491f812b3c6ddbe64ea61b861f365803ca956b2d2bb2c0b5c631"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2013-01-01&endtime=2014-01-01&minmagnitude=4.5",
+          "linhas": 7211,
+          "sha256": "c4a6db3763dbf94e37c456ec0b4f5f770f80afd751ef587ccb849f48236d323a"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2014-01-01&endtime=2015-01-01&minmagnitude=4.5",
+          "linhas": 8333,
+          "sha256": "21b2484d0b1bc0ea258a8d00612da5b0c80159bfe89926ab98485e7b58fc2a34"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2015-01-01&endtime=2016-01-01&minmagnitude=4.5",
+          "linhas": 7153,
+          "sha256": "8174745f2590193c77eb5de7f48d14e1e0980760459c276d08533bf72de7b4f4"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2016-01-01&endtime=2017-01-01&minmagnitude=4.5",
+          "linhas": 7440,
+          "sha256": "7fa5d960ceb480efbb78429e94b537022e1e467576f68318efa78eb44c8c941d"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2017-01-01&endtime=2018-01-01&minmagnitude=4.5",
+          "linhas": 6372,
+          "sha256": "2c1867da57d586e9fc87f3df8dfb28d8481d98685796039530031969937c711c"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2018-01-01&endtime=2019-01-01&minmagnitude=4.5",
+          "linhas": 7571,
+          "sha256": "49a2a206413c42d7a893e1a917ef996adf7e77a842811ebeaf42bb1a8c871370"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2019-01-01&endtime=2020-01-01&minmagnitude=4.5",
+          "linhas": 7211,
+          "sha256": "02b9f98eb8ce57e7145f4fb4269bb74c6a91a5d146cf60078b503dfded5f7778"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2020-01-01&endtime=2021-01-01&minmagnitude=4.5",
+          "linhas": 6511,
+          "sha256": "ec7d6df256ec9ea19fac41c26ac03e60ad050336bcb4563f022891573e871755"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2021-01-01&endtime=2022-01-01&minmagnitude=4.5",
+          "linhas": 8959,
+          "sha256": "73594d422eb4593bc009fa72af7e7e7ed712d2b5f48e5f8edb114d52bb49276b"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2022-01-01&endtime=2023-01-01&minmagnitude=4.5",
+          "linhas": 7766,
+          "sha256": "e1e00a605519941216a334e6c0ad4777692ec8243922bd13505247d7ea56858b"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2023-01-01&endtime=2024-01-01&minmagnitude=4.5",
+          "linhas": 7651,
+          "sha256": "8367c9f644e55eb026a4f417c5bdd5429f58dcbd2fca03ab52d46029b83e6fb8"
+        },
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2024-01-01&endtime=2025-01-01&minmagnitude=4.5",
+          "linhas": 6397,
+          "sha256": "894185babf24594129e2b7cdd2a6ec4c28fd05a79133488eefcbd688afc5ee8c"
+        }
+      ]
+    },
+    "tohoku_2011.csv.gz": {
+      "fonte": "U.S. Geological Survey, catálogo ANSS ComCat (doi:10.5066/F7MS3QZH), domínio público",
+      "baixado_em": "2026-11-29T20:12:51Z",
+      "linhas": 3397,
+      "sha256": "edb4c6ec9ff58ce5a0a48b2c0d67106c249be98cced96eb710c3ccefeafc16dd",
+      "consultas": [
+        {
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2011-03-11T05%3A46%3A00&endtime=2012-03-11&minmagnitude=4.5&latitude=38.297&longitude=142.373&maxradiuskm=600",
+          "linhas": 3397,
+          "sha256": "edb4c6ec9ff58ce5a0a48b2c0d67106c249be98cced96eb710c3ccefeafc16dd"
+        }
+      ]
+    },
+    "costas_ne_110m.geojson": {
+      "fonte": "Natural Earth, Coastline 1:110m (v5.1.2), domínio público",
+      "baixado_em": "2026-11-29T20:12:51Z",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_coastline.geojson",
+      "sha256": "851f581ff5ffb844deed8ae1a9ce22e3c4bb3d74fa342cadb5d8e39b41ae7c3c"
+    }
+  }
+}

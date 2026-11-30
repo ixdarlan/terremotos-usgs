@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  csharp:
+    name: C# (.NET 10)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Restaurar pacotes travados (packages.lock.json)
+        run: dotnet restore --locked-mode
+
+      - name: Formatação (dotnet format)
+        run: dotnet format --verify-no-changes --no-restore
+
+      - name: Compilar (avisos contam como erro)
+        run: dotnet build --no-restore -c Release
+
+      - name: Conferir os dados com o manifesto
+        run: dotnet run --project src/Terremotos.Cli -c Release --no-build -- verificar
+
+      - name: Testes
+        run: dotnet test --no-build -c Release
+
+      - name: Rodar a análise e desenhar as figuras
+        run: |
+          rm -f figuras/*.png
+          dotnet run --project src/Terremotos.Cli -c Release --no-build -- tudo
+
+      - name: Conferir se todas as figuras foram geradas
+        run: |
+          for nome in mapa gutenberg-richter energia omori andes; do
+            for tema in claro escuro; do
+              test -s "figuras/$nome-$tema.png" || { echo "faltou figuras/$nome-$tema.png"; exit 1; }
+            done
+          done
+
+      - name: Guardar as figuras geradas
+        uses: actions/upload-artifact@v7
+        with:
+          name: figuras
+          path: figuras/*.png
