@@ -50,13 +50,93 @@ Todos os terremotos de magnitude 4,5 ou mais registrados pelo USGS entre 2000 e 
 
 O código está em C# (.NET 10). [`src/Terremotos/Analise.cs`](src/Terremotos/Analise.cs) segue a mesma ordem do texto acima.
 
-## Rodar no seu computador
+## Como reproduzir
 
-É preciso o [SDK do .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0). Da raiz do repositório:
+Os passos abaixo refazem toda a análise a partir da cópia congelada dos dados e devem chegar exatamente aos números deste README. Não é preciso internet depois do passo 2.
+
+### 1. Instale o SDK do .NET 10
+
+O projeto usa o SDK **10.0.404 ou mais novo da série 10.0** (fixado em [`global.json`](global.json)).
+
+| Sistema | Como instalar |
+| --- | --- |
+| Windows | `winget install Microsoft.DotNet.SDK.10` |
+| macOS | `brew install --cask dotnet-sdk` |
+| Linux (Ubuntu) | `sudo apt-get install -y dotnet-sdk-10.0` |
+| Qualquer um | instalador em <https://dotnet.microsoft.com/download/dotnet/10.0> |
+
+Confira num terminal novo:
 
 ```bash
-dotnet run --project src/Terremotos.Cli -- tudo
+dotnet --version
 ```
+
+A resposta deve começar com `10.0.` e ser 10.0.404 ou maior.
+
+### 2. Baixe o repositório
+
+```bash
+git clone https://github.com/ixdarlan/terremotos-usgs.git
+cd terremotos-usgs
+```
+
+Sem Git, use **Code → Download ZIP** no GitHub e descompacte. Todos os comandos seguintes são rodados de dentro da pasta `terremotos-usgs`.
+
+### 3. Confira os dados
+
+```bash
+dotnet run --project src/Terremotos.Cli -- verificar
+```
+
+A primeira execução baixa os pacotes do NuGet e compila (cerca de um minuto). O esperado é:
+
+```
+✓ 3 arquivos de dados conferidos com o manifesto
+```
+
+Isso garante que os arquivos em `dados/` são os mesmos usados no README (hash SHA-256 conferido com [`dados/manifesto.json`](dados/manifesto.json)).
+
+### 4. Rode os testes
+
+```bash
+dotnet test
+```
+
+O esperado é `Aprovado!` com 48 testes e nenhuma falha. Os testes conferem os estimadores com dados sintéticos de resposta conhecida e recalculam cada número deste README.
+
+### 5. Refaça a análise
+
+```bash
+dotnet run --project src/Terremotos.Cli -- analisar
+```
+
+Mostra as seções da análise na ordem do texto, com as tabelas. Confira, por exemplo:
+
+```
+173.122 eventos no catálogo, dos quais 173.042 são terremotos
+b = 1,09 ± 0,01  →  cada ponto de magnitude a mais: 12,4 vezes menos terremotos
+Os dois maiores:                 38%
+Expoente de Omori: p = 1,00 ± 0,03
+3.245 terremotos entre 18° e 26° sul
+```
+
+### 6. Desenhe as figuras
+
+```bash
+dotnet run --project src/Terremotos.Cli -- figuras
+```
+
+Regrava as dez imagens de `figuras/` (cinco figuras, temas claro e escuro). Com Git, `git status` deve mostrar no máximo pequenas diferenças de pixel entre sistemas operacionais. O texto e os dados das figuras são os mesmos.
+
+### 7. (Opcional) Refaça com o catálogo de hoje
+
+```bash
+dotnet run --project src/Terremotos.Cli -- atualizar
+```
+
+Baixa tudo de novo da API do USGS (cerca de 30 MB, meio minuto), regrava `dados/` e o manifesto e avisa se alguma consulta mudou. Como o USGS revisa o catálogo, os números podem passar a diferir um pouco dos do README. Para voltar à cópia original, use `git checkout dados/`.
+
+### Resumo dos comandos
 
 | Comando | O que faz |
 | --- | --- |
@@ -66,7 +146,7 @@ dotnet run --project src/Terremotos.Cli -- tudo
 | `tudo` | `analisar` + `figuras` |
 | `atualizar` | baixa tudo de novo do USGS (cerca de 30 MB, meio minuto) e regrava a cópia congelada |
 
-Testes: `dotnet test`. Eles conferem os estimadores com dados sintéticos de resposta conhecida e recalculam os números deste README a partir da cópia congelada.
+Todos rodam com `dotnet run --project src/Terremotos.Cli -- <comando>`. Os testes rodam com `dotnet test`.
 
 A primeira versão da análise foi um notebook em Python. Ela está no histórico do Git, e a versão em C# chega aos mesmos números.
 
